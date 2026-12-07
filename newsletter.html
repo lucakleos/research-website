@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newsletter — {brand}</title>
+<meta name="description" content="Monthly newsletter with research on overlooked listed and private companies.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="">
+<nav class="top" id="top"></nav>
+
+<header class="phead"><div class="wrap nlwrap" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center">
+  <div>
+    <h1>The overlooked companies worth knowing, once a month.</h1>
+    <p>New coverage, the results that mattered, our analysts' best writing and the month's management interviews. Free for investors.</p>
+    <form class="nl" style="margin-top:34px" novalidate>
+      <input type="email" placeholder="Your email address" aria-label="Email address" required autocomplete="email">
+      <button class="btn btn-w" type="submit">Subscribe free</button>
+      <div class="nl-ok" style="color:rgba(255,255,255,.75)"></div>
+    </form>
+    <p class="nl-note" style="color:rgba(255,255,255,.55)">One email a month. Unsubscribe at any time.</p>
+  </div>
+  <div class="issue" aria-hidden="true"><div class="ih"><b>THE MONTHLY</b><span id="iss"></span></div><div id="items"></div></div>
+</div></header>
+<section class="band"><div class="wrap">
+  <p class="lbl">In every issue</p><h2 class="h">Five minutes, once a month.</h2>
+  <div class="grid3">
+    <div><h3>New coverage</h3><p>The companies we started covering this month, and why they matter.</p></div>
+    <div><h3>Results round-up</h3><p>The results that changed the story, in a few lines each.</p></div>
+    <div><h3>Analyst picks</h3><p>Our analysts' best articles on sectors and markets.</p></div>
+    <div><h3>Interviews</h3><p>The month's management interviews and explainers.</p></div>
+    <div><h3>The calendar</h3><p>Upcoming results and events across our coverage.</p></div>
+    <div><h3>Free, always</h3><p>No paywall and no login. Every report is open to read.</p></div>
+  </div>
+</div></section>
+<section class="band soft"><div class="wrap cta-band">
+  <h2>Join the investors who read us every month.</h2>
+  <form class="nl" novalidate style="flex:1;max-width:520px"><input type="email" placeholder="Your email address" aria-label="Email address" required autocomplete="email"><button class="btn btn-n" type="submit">Subscribe free</button><div class="nl-ok"></div></form>
+</div></section>
+<footer id="foot"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/data.js"></script>
+<script>
+{
+  document.getElementById("iss").textContent = new Date(TODAY).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  const ini = REPORTS.filter(r => r.type === "Initiation").slice(0, 2);
+  document.getElementById("items").innerHTML = [["New coverage", ini[0].name + ": " + ini[0].title], ["New coverage", ini[1].name + ": " + ini[1].title], ["Video", VIDEOS[0].title], ["Analysis", ARTICLES[0].title], ["Results", REPORTS[1].name + ": " + REPORTS[1].title]]
+    .map(i => `<div class="it"><small>${i[0]}</small><b>${esc(i[1])}</b></div>`).join("");
+}
+</script>
+</body>
+</html>

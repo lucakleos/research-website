@@ -8,6 +8,10 @@ const SITE = {
   email: "coverage@yourdomain.com",
   phone: "+00 000 000 000",
   city: "London · Madrid · New York",
+  // Newsletter sign-up: paste the form address from your newsletter tool
+  // (Beehiiv, Substack, Mailchimp...). Left empty, sign-ups open an email.
+  newsletterAction: "",
+  newsletterField: "email",
   stats: [                        // home page figures
     ["200+", "Companies under coverage"],
     ["26", "Markets covered"],
@@ -20,12 +24,12 @@ const SITE = {
   const page = document.body.dataset.page || "";
   const home = page === "home" ? "" : "index.html";
   const tabs = [
-    ["Coverage", home + "#coverage", "coverage"],
-    ["Pricing", home + "#pricing", "pricing"],
-    ["Standards", home + "#standards", "standards"],
-    ["About", home + "#about", "about"],
+    ["Coverage", "coverage.html", "coverage"],
+    ["Pricing", "pricing.html", "pricing"],
+    ["Standards", "standards.html", "standards"],
+    ["About", "about.html", "about"],
     ["Research", "research.html", "research"],
-    ["Contact", home + "#contact", "contact"]
+    ["Contact", "contact.html", "contact"]
   ];
   const top = document.getElementById("top");
   if (top) top.innerHTML = `
@@ -33,8 +37,8 @@ const SITE = {
       <a class="brand" href="index.html"><b>${SITE.brand}</b><span>${SITE.tagline}</span></a>
       <ul class="tabs" id="tabs">${tabs.map(t => `<li><a href="${t[1]}" class="${page === t[2] ? "on" : ""}">${t[0]}</a></li>`).join("")}</ul>
       <div class="top-cta">
-        <a class="btn btn-o btn-sm" href="media.html">Watch</a>
-        <a class="btn btn-w btn-sm" href="${home}#contact">Request coverage</a>
+        <a class="btn btn-o btn-sm" href="newsletter.html">Newsletter</a>
+        <a class="btn btn-w btn-sm" href="contact.html">Request coverage</a>
       </div>
       <button class="menu" id="menu" aria-label="Open menu">☰</button>
     </div>`;
@@ -47,9 +51,9 @@ const SITE = {
           <p style="margin-top:16px;max-width:340px">Independent equity research on listed and private companies the market overlooks.</p>
           <p style="margin-top:16px">${SITE.city}</p>
         </div>
-        <div><h5>Research</h5><a href="research.html">Reports</a><a href="companies.html">Companies</a><a href="media.html">Videos &amp; articles</a></div>
-        <div><h5>Firm</h5><a href="${home}#coverage">Coverage</a><a href="${home}#pricing">Pricing</a><a href="${home}#standards">Standards</a><a href="${home}#about">About</a></div>
-        <div><h5>Contact</h5><a href="mailto:${SITE.email}">${SITE.email}</a><a href="tel:${SITE.phone.replace(/\s/g, "")}">${SITE.phone}</a><a href="${home}#contact">Request coverage</a></div>
+        <div><h5>Research</h5><a href="research.html">Reports</a><a href="companies.html">Companies</a><a href="media.html">Videos</a><a href="media.html?tab=articles">Articles</a><a href="newsletter.html">Newsletter</a></div>
+        <div><h5>Firm</h5><a href="coverage.html">Coverage</a><a href="pricing.html">Pricing</a><a href="standards.html">Standards</a><a href="about.html">About</a></div>
+        <div><h5>Contact</h5><a href="mailto:${SITE.email}">${SITE.email}</a><a href="tel:${SITE.phone.replace(/\s/g, "")}">${SITE.phone}</a><a href="contact.html">Request coverage</a></div>
       </div>
       <div class="legal-line">
         <span>© ${new Date().getFullYear()} ${SITE.brand} ${SITE.tagline}</span>
@@ -57,6 +61,18 @@ const SITE = {
       </div>
     </div>`;
   document.title = document.title.replace("{brand}", SITE.brand + " " + SITE.tagline);
+  /* newsletter forms: any <form class="nl"> */
+  document.querySelectorAll("form.nl").forEach(f => {
+    if (SITE.newsletterAction) { f.action = SITE.newsletterAction; f.method = "post"; f.target = "_blank"; f.querySelector("input[type=email]").name = SITE.newsletterField; return; }
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      const em = f.querySelector("input[type=email]");
+      if (!em.value || !em.checkValidity()) { em.reportValidity(); return; }
+      const msg = f.querySelector(".nl-ok");
+      if (msg) { msg.style.display = "block"; msg.textContent = "Thank you. Confirm your subscription in the email that opens."; }
+      location.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Newsletter subscription") + "&body=" + encodeURIComponent("Please subscribe " + em.value + " to the monthly newsletter.");
+    });
+  });
   const menu = document.getElementById("menu");
   if (menu) menu.onclick = () => document.getElementById("tabs").classList.toggle("open");
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });

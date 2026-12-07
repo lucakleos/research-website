@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — {brand}</title>
+<meta name="description" content="Request research coverage or contact the firm.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="contact">
+<nav class="top" id="top"></nav>
+
+<header class="phead"><div class="wrap">
+  <h1>Request coverage.</h1>
+  <p>Tell us about your company. We reply within one business day with availability and a proposal.</p>
+</div></header>
+<section class="band"><div class="wrap contact" style="grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)">
+  <form class="form" id="req" novalidate style="border:1px solid var(--rule);padding:40px">
+    <div class="row"><label>Full name<input name="name" required autocomplete="name"></label><label>Work email<input name="email" type="email" required autocomplete="email"></label></div>
+    <div class="row"><label>Company<input name="company" required autocomplete="organization"></label><label>Role<input name="role" autocomplete="organization-title"></label></div>
+    <div class="row"><label>Listed or private<select name="type"><option>Listed</option><option>Private</option></select></label>
+      <label>Company size<select name="size"><option>Under $50m</option><option>$50m – $250m</option><option>$250m – $1bn</option><option>Over $1bn</option></select></label></div>
+    <div class="row"><label>Market or exchange<input name="market" placeholder="e.g. AIM, Nasdaq, private"></label>
+      <label>What do you need<select name="need"><option>Annual coverage</option><option>Fundraising report</option><option>Sell-side profile</option><option>Pre-IPO research</option><option>Not sure yet</option></select></label></div>
+    <label>Anything else we should know<textarea name="msg" rows="4"></textarea></label>
+    <button class="btn btn-n" type="submit">Send request</button>
+    <div class="ok" id="ok"></div>
+  </form>
+  <div class="body">
+    <h3>What happens next</h3>
+    <ul class="ticks"><li>We reply within one business day</li><li>A 30-minute call with one of our analysts</li><li>A written proposal with scope, timetable and fee</li><li>Research published about five weeks after you sign</li></ul>
+    <h3>Contact the firm</h3>
+    <p id="direct"></p>
+    <h3>Investors</h3>
+    <p>Looking for research? <a class="more" style="margin:0" href="research.html">Open the library</a> or <a class="more" style="margin:0" href="newsletter.html">subscribe to the newsletter</a>.</p>
+  </div>
+</div></section>
+<footer id="foot"></footer>
+<script src="assets/site.js"></script>
+
+<script>
+{
+  document.getElementById("direct").innerHTML = `Email: ${SITE.email}<br>Phone: ${SITE.phone}<br>Offices: ${SITE.city}`;
+  const f = document.getElementById("req");
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (!d.name || !d.email || !d.company) { f.reportValidity(); return; }
+    const ok = document.getElementById("ok"); ok.style.display = "block";
+    ok.textContent = "Your email app should open with the request ready to send. If it doesn't, write to " + SITE.email + ".";
+    location.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Coverage request: " + d.company) + "&body=" + encodeURIComponent(Object.entries(d).map(([k, v]) => k + ": " + v).join("\n"));
+  });
+}
+</script>
+</body>
+</html>

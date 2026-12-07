@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — {brand}</title>
+<meta name="description" content="About the firm, its mission and how it works.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="about">
+<nav class="top" id="top"></nav>
+
+<header class="phead"><div class="wrap">
+  <h1>Every company deserves to be understood by investors.</h1>
+  <p>We write clear, independent research on the listed and private companies that big analysts ignore, so good businesses get the attention and capital they've earned.</p>
+</div></header>
+<section class="band tight"><div class="wrap"><div class="stats" id="stats"></div></div></section>
+<section class="band"><div class="wrap split2">
+  <div class="sticky"><p class="lbl">Why we exist</p><h2 class="h">The research gap is the market's blind spot.</h2></div>
+  <div class="body">
+    <p>Large banks cut research on smaller companies years ago. Thousands of listed businesses now have no analyst at all, and most private companies raising money have never been written about independently.</p>
+    <p>Without research, investors can't find these companies, can't understand them quickly, and don't buy. Good businesses end up undervalued and underfunded.</p>
+    <p>We fill that gap with research written to the standard of a major bank, priced for companies of every size, and published openly so anyone can read it.</p>
+  </div>
+</div></section>
+<section class="band dark"><div class="wrap">
+  <p class="lbl">How we work</p><h2 class="h">Analysts first, with modern tools behind them.</h2>
+  <div class="grid3">
+    <div><h3>Sector teams</h3><p>Analysts specialise by sector, so every report benefits from knowledge of the peers and the market.</p></div>
+    <div><h3>Modern tooling</h3><p>Our own data and modelling tools take care of the routine work, so analysts spend their time on judgment.</p></div>
+    <div><h3>Global reach</h3><p>We cover companies in 26 markets and write in plain English for investors anywhere.</p></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <p class="lbl">Coverage</p><h2 class="h">Where we work.</h2>
+  <div class="grid3" id="regions"></div>
+  <a class="more" href="companies.html">See every company we cover</a>
+</div></section>
+<section class="band dark"><div class="wrap cta-band"><h2>Tell us about your company. We reply within one business day.</h2>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-w" href="contact.html">Request coverage</a><a class="btn btn-o" href="research.html">See our research</a></div></div></section>
+<footer id="foot"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/data.js"></script>
+<script>
+{
+  document.getElementById("stats").innerHTML = SITE.stats.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+  document.getElementById("regions").innerHTML = REGIONS.map(r => { const c = COMPANIES.filter(x => x.region === r); return `<div><h3>${r}</h3><p>${c.length} companies · ${[...new Set(c.map(x => x.sector))].length} sectors</p></div>`; }).join("") +
+    `<div><h3>Offices</h3><p>${SITE.city}</p></div>`;
+}
+</script>
+</body>
+</html>

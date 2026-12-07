@@ -11,7 +11,7 @@
 <nav class="top" id="top"></nav>
 <div class="subnav"><div class="wrap">
   <a href="research.html">Reports</a><a href="companies.html">Companies</a><a href="media.html" class="on">Videos &amp; articles</a>
-  <span class="sp"></span><a class="subs" href="index.html#contact">Subscribe to the newsletter</a>
+  <span class="sp"></span><a class="subs" href="newsletter.html">Subscribe to the newsletter</a>
 </div></div>
 
 <header class="rhead"><div class="wrap">
@@ -40,7 +40,7 @@
 <script src="assets/data.js"></script>
 <script>
 {
-  const st = { tab: "videos", q: "", kind: "all", sector: "all", region: "all", n: 12 };
+  const st = { tab: qs("tab") === "articles" ? "articles" : "videos", q: "", kind: "all", sector: "all", region: "all", n: 12 };
   Object.keys(SECTORS).forEach(s => document.getElementById("sector").add(new Option(s, s)));
   REGIONS.forEach(s => document.getElementById("region").add(new Option(s, s)));
   document.getElementById("mini").innerHTML = [[VIDEOS.length, "Videos"], [VIDEOS.filter(v => v.kind === "Interview").length, "Management interviews"], [ARTICLES.length, "Articles"]].map(m => `<div><b>${m[0]}</b>${m[1]}</div>`).join("");
@@ -72,6 +72,7 @@
   document.getElementById("x").onclick = () => modal.classList.remove("open");
   modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
   document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("open"); });
+  document.querySelectorAll(".views button").forEach(x => x.classList.toggle("on", x.dataset.t === st.tab));
   render();
 }
 </script>
