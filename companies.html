@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Companies under coverage — {brand}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="research">
+<nav class="top" id="top"></nav>
+<div class="subnav"><div class="wrap">
+  <a href="research.html">Reports</a><a href="companies.html" class="on">Companies</a><a href="media.html">Videos &amp; articles</a>
+  <span class="sp"></span><a class="subs" href="index.html#contact">Subscribe to the newsletter</a>
+</div></div>
+
+<header class="rhead"><div class="wrap">
+  <h1>Companies under coverage</h1>
+  <p>Every listed and private company we cover, with its full research history.</p>
+  <div class="mini" id="mini"></div>
+</div></header>
+
+<main class="wrap" style="padding-top:36px;padding-bottom:100px">
+  <div class="toolbar">
+    <label class="search"><input id="q" type="search" placeholder="Search companies" aria-label="Search companies"></label>
+    <select id="type" aria-label="Listed or private"><option value="all">Listed and private</option><option>Listed</option><option>Private</option></select>
+    <select id="sector" aria-label="Sector"><option value="all">All sectors</option></select>
+    <select id="region" aria-label="Region"><option value="all">All regions</option></select>
+    <select id="sort" aria-label="Sort"><option value="az">A–Z</option><option value="new">Newest coverage</option><option value="big">Largest first</option><option value="rep">Most reports</option></select>
+  </div>
+  <div class="az" id="az"></div>
+  <p class="rcount" id="count"></p>
+  <table class="list" id="tbl"></table>
+  <p class="sample">All companies shown are illustrative samples.</p>
+</main>
+
+<footer id="foot"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/data.js"></script>
+<script>
+{
+  const n = {}; REPORTS.forEach(r => n[r.company] = (n[r.company] || 0) + 1);
+  const last = {}; REPORTS.forEach(r => { if (!last[r.company]) last[r.company] = r.date; });
+  const st = { q: "", type: "all", sector: "all", region: "all", sort: "az", letter: "" };
+  Object.keys(SECTORS).forEach(s => document.getElementById("sector").add(new Option(s, s)));
+  REGIONS.forEach(s => document.getElementById("region").add(new Option(s, s)));
+  const L = COMPANIES.filter(c => c.type === "Listed").length;
+  document.getElementById("mini").innerHTML = [[COMPANIES.length, "Companies"], [L, "Listed"], [COMPANIES.length - L, "Private"], [Object.keys(SECTORS).length, "Sectors"]].map(m => `<div><b>${m[0]}</b>${m[1]}</div>`).join("");
+  const money = m => m >= 1000 ? "$" + (m / 1000).toFixed(1) + "bn" : "$" + m + "m";
+  function render() {
+    let list = COMPANIES.filter(c => (st.type === "all" || c.type === st.type) && (st.sector === "all" || c.sector === st.sector) && (st.region === "all" || c.region === st.region) &&
+      (!st.q || (c.name + " " + c.sector + " " + c.market).toLowerCase().includes(st.q)));
+    const letters = new Set(list.map(c => c.name[0]));
+    document.getElementById("az").innerHTML = `<button class="${st.letter ? "" : "on"}" data-l="">All</button>` + "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button data-l="${l}" class="${st.letter === l ? "on" : ""}" ${letters.has(l) ? "" : "disabled"}>${l}</button>`).join("");
+    if (st.letter) list = list.filter(c => c.name[0] === st.letter);
+    const s = { az: (a, b) => a.name.localeCompare(b.name), new: (a, b) => b.since.localeCompare(a.since), big: (a, b) => b.size - a.size, rep: (a, b) => n[b.id] - n[a.id] }[st.sort];
+    list.sort(s);
+    document.getElementById("count").textContent = list.length + " companies";
+    document.getElementById("tbl").innerHTML = `<thead><tr><th>Company</th><th>Sector</th><th>Market</th><th>Size</th><th>Covered since</th><th>Reports</th></tr></thead><tbody>` +
+      (list.map(c => `<tr><td class="t"><a href="company.html?id=${c.id}">${esc(c.name)}</a><small>${c.type === "Private" ? c.status + " · " + c.region : c.region} · latest ${fmtDate(last[c.id])}</small></td><td>${c.sector}</td><td class="hide-s">${esc(c.market)}</td><td class="d hide-s">${money(c.size)}<small style="display:block;color:var(--muted);font-size:12px">${c.type === "Listed" ? "market cap" : "revenue"}</small></td><td class="d hide-s">${fmtDate(c.since)}</td><td class="d">${n[c.id]}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">No companies match.</td></tr>`) + "</tbody>";
+  }
+  document.getElementById("az").onclick = e => { if (e.target.dataset.l !== undefined) { st.letter = e.target.dataset.l; render(); } };
+  document.getElementById("q").oninput = e => { st.q = e.target.value.trim().toLowerCase(); st.letter = ""; render(); };
+  ["type", "sector", "region", "sort"].forEach(k => document.getElementById(k).onchange = e => { st[k] = e.target.value; render(); });
+  render();
+}
+</script>
+</body>
+</html>

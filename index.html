@@ -3,228 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{brand} — Get your company in front of investors</title>
-<meta name="claude:search" content="A long, sales-focused website for an independent equity research business covering small listed and private companies. Navy, minimal, Apple-like design with tabs on top, pricing tiers, FAQ and a link to a filterable research library.">
-<meta name="description" content="Independent research on the listed and private companies big analysts ignore.">
+<title>{brand} — Independent equity research</title>
+<meta name="claude:search" content="The home page of an independent equity research firm that covers listed and private companies the market overlooks. It explains the coverage programme, pricing by company size, research standards and a coverage request form. Deep navy and white, serif headlines, institutional finance look.">
+<meta name="description" content="Independent equity research on listed and private companies the market overlooks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-page="home">
+<nav class="top" id="top"></nav>
 
-<nav class="nav">
-  <div class="wrap">
-    <a href="index.html" class="logo"><span class="logo-mark" data-initials>YB</span><span data-brand>Your Brand Research</span></a>
-    <ul class="tabs">
-      <li><a href="#companies">For Companies</a></li>
-      <li><a href="#advisers">For Advisers</a></li>
-      <li><a href="#how">How It Works</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="research.html">Research</a></li>
-    </ul>
-    <a class="nav-cta" data-book href="#">Claim a free spot</a>
-    <button class="burger" aria-label="Menu">☰</button>
-  </div>
-</nav>
-
-<!-- HERO -->
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Independent equity research</span>
-      <h1>Great companies.<br><em>Seen by investors.</em></h1>
-      <p class="lead">We write clear research on the companies big analysts ignore, and put it in front of the investors who should know you.</p>
+      <h1>Research that puts your company in front of investors.</h1>
+      <p class="lede">Independent equity research on listed and private companies the market overlooks. In-depth, published openly, and distributed to the investors who matter.</p>
       <div class="ctas">
-        <a class="btn btn-white" data-book href="#">Claim a free spot →</a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
+        <a class="btn btn-w" href="#contact">Request coverage</a>
+        <a class="btn btn-o" href="#coverage">How coverage works</a>
       </div>
-      <p class="note"><b>The first 20 companies are covered free.</b> After that, the price goes up.</p>
     </div>
-    <div class="mock" aria-hidden="true">
-      <div class="sheet back">
-        <div class="tag">Update note</div>
-        <h4>Q3 results: margins up again</h4>
-        <div class="bar w90"></div><div class="bar w80"></div><div class="bar w60"></div>
-        <div class="chart"><span style="height:35%"></span><span style="height:50%"></span><span style="height:45%"></span><span style="height:70%"></span><span style="height:85%"></span></div>
-      </div>
-      <div class="sheet front">
-        <div class="tag">Initiation of coverage</div>
-        <h4>A small company with a big story</h4>
-        <div class="sub">Industrials · Listed · 32 pages</div>
-        <div class="chart"><span style="height:30%"></span><span style="height:42%"></span><span style="height:38%"></span><span style="height:58%"></span><span style="height:66%"></span><span style="height:80%"></span><span style="height:96%"></span></div>
-        <div class="bar w90"></div><div class="bar w80"></div><div class="bar w40"></div>
-        <div class="kpis"><div><b>+24%</b>Revenue</div><div><b>18%</b>Margin</div><div><b>Net cash</b>Balance</div></div>
+    <div class="note" aria-hidden="true">
+      <div class="paper p2"></div>
+      <div class="paper p1">
+        <div class="hd"><b>EQUITY RESEARCH</b><span>Initiation of coverage · Industrials</span></div>
+        <h4>Contracted growth, visible cash flow</h4>
+        <div class="by">Company-sponsored research · 36 pages</div>
+        <div class="cols">
+          <div>
+            <p class="t">A specialist engineering group with a record order book, net cash and a decade of rising margins. Long-term contracts give visibility well into 2029, while a new facility doubles capacity from next year.</p>
+            <svg viewBox="0 0 300 120" preserveAspectRatio="none">
+              <g fill="#163463"><rect x="6" y="78" width="34" height="42"/><rect x="56" y="66" width="34" height="54"/><rect x="106" y="58" width="34" height="62"/><rect x="156" y="44" width="34" height="76"/></g>
+              <g fill="#5b7aa6"><rect x="206" y="30" width="34" height="90"/><rect x="256" y="16" width="34" height="104"/></g>
+              <line x1="0" y1="119.5" x2="300" y2="119.5" stroke="#dfe3ea"/>
+            </svg>
+          </div>
+          <table class="kd">
+            <caption>Key data</caption>
+            <tr><td>Market cap</td><td>$184m</td></tr>
+            <tr><td>Revenue FY26e</td><td>$96m</td></tr>
+            <tr><td>Revenue growth</td><td>+18%</td></tr>
+            <tr><td>EBITDA margin</td><td>21.4%</td></tr>
+            <tr><td>Net cash</td><td>$22m</td></tr>
+            <tr><td>Order book</td><td>$310m</td></tr>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 </header>
 
-<!-- PROBLEM -->
-<section class="dark problem">
-  <div class="wrap reveal">
-    <h2>No analyst.<br><span>No story.</span><br>No investors.</h2>
-    <p class="sub-lead" style="margin-left:0">Thousands of good small companies are invisible to investors, simply because nobody writes about them. We fix that.</p>
-  </div>
-</section>
-
-<!-- MISSION -->
-<section class="mission center">
-  <div class="wrap reveal">
-    <p class="kicker">Our mission</p>
-    <blockquote>Every company deserves to be understood by investors. We write clear, independent research on the listed and private companies that big analysts ignore, so good businesses get the attention and capital they've earned.</blockquote>
-  </div>
-</section>
-
-<!-- WHAT YOU GET -->
-<section class="soft center" id="companies">
+<section class="band tight">
   <div class="wrap">
-    <div class="reveal">
-      <p class="kicker">What you get</p>
-      <h2 class="big">Your story, told properly.<br>Everywhere investors look.</h2>
+    <div class="stats rv" id="stats"></div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap rv">
+    <p class="statement">Thousands of listed and private companies have no analyst following them. <em>No coverage means no visibility. No visibility means no capital.</em></p>
+  </div>
+</section>
+
+<section class="band" id="coverage">
+  <div class="wrap">
+    <div class="rv">
+      <p class="lbl">Coverage</p>
+      <h2 class="h">A complete research programme,<br>not a one-off report.</h2>
     </div>
-    <div class="grid g4" style="text-align:left">
-      <div class="card reveal"><div class="ico">▤</div><h3>Full research report</h3><p>A deep, plain-English report on your business, numbers and outlook.</p></div>
-      <div class="card reveal"><div class="ico">↻</div><h3>Updates every quarter</h3><p>Fresh notes after each set of results, so the story stays current.</p></div>
-      <div class="card reveal"><div class="ico">✉</div><h3>Newsletter feature</h3><p>Sent to our investor list in the monthly newsletter.</p></div>
-      <div class="card reveal"><div class="ico">▶</div><h3>Short videos &amp; articles</h3><p>Bite-size content that reaches investors on social media.</p></div>
+    <div class="cols4 rv">
+      <div><h3>Initiation report</h3><p>An in-depth report on the business model, market, financials and the drivers of value.</p></div>
+      <div><h3>Ongoing updates</h3><p>A note after every set of results and every material event, so the story stays current.</p></div>
+      <div><h3>Distribution</h3><p>Published openly and sent to our investor readership through our newsletter and partner channels.</p></div>
+      <div><h3>Video &amp; articles</h3><p>Management interviews and short explainers that reach investors where they spend their time.</p></div>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="dark" id="how">
+<section class="band soft">
   <div class="wrap">
-    <div class="reveal">
-      <p class="kicker">How it works</p>
-      <h2 class="big">Three steps.<br>Zero hassle.</h2>
+    <div class="rv">
+      <p class="lbl">Who we cover</p>
+      <h2 class="h">Listed and private companies<br>across 26 markets.</h2>
     </div>
-    <div class="steps">
-      <div class="step reveal"><div class="n">01</div><h3>A 30-minute call</h3><p>We learn your business. You send us what you already have.</p></div>
-      <div class="step reveal"><div class="n">02</div><h3>We do the research</h3><p>Your report is ready in about three weeks. You check the facts.</p></div>
-      <div class="step reveal"><div class="n">03</div><h3>We get it seen</h3><p>Published, sent to investors, and turned into videos and articles.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHO IT'S FOR -->
-<section id="advisers">
-  <div class="wrap">
-    <div class="center reveal">
-      <p class="kicker">Who it's for</p>
-      <h2 class="big">Built for companies<br>and the people who advise them.</h2>
-    </div>
-    <div class="split">
-      <div class="panel p1 reveal">
-        <div>
-          <span class="label">Companies</span>
-          <h3>Listed or private.<br>Small or growing.</h3>
-          <p>For founders, CFOs and investor relations teams who want to be understood.</p>
-          <ul>
-            <li>Listed companies with no analyst coverage</li>
-            <li>Private companies raising money</li>
-            <li>Companies preparing to sell or list</li>
-          </ul>
-        </div>
-        <a class="btn btn-white" data-book href="#" style="align-self:flex-start">Claim a free spot →</a>
+    <div class="who">
+      <div class="a rv">
+        <h3>Listed companies</h3>
+        <p>For boards and investor relations teams that want a broader, better-informed shareholder base.</p>
+        <ul><li>Growth and junior markets <span>AIM, First North, TSXV, ASX</span></li><li>Main markets <span>Under $2.5bn market cap</span></li><li>Typical goal <span>Liquidity and valuation</span></li></ul>
       </div>
-      <div class="panel p2 reveal">
-        <div>
-          <span class="label">Advisers</span>
-          <h3>Bring us your clients.<br>Make them stand out.</h3>
-          <p>For listing sponsors, M&amp;A advisers and fundraising advisers.</p>
-          <ul>
-            <li>Independent research that supports your deal</li>
-            <li>A faster, cleaner story for buyers and investors</li>
-            <li>Priority spots for the clients you refer</li>
-          </ul>
-        </div>
-        <a class="btn btn-navy" data-book href="#" style="align-self:flex-start">Become a partner →</a>
+      <div class="b rv">
+        <h3>Private companies</h3>
+        <p>For founders and owners who need investors and buyers to understand the business quickly.</p>
+        <ul><li>Raising capital <span>Growth and pre-IPO rounds</span></li><li>Preparing for sale <span>Sell-side profile</span></li><li>Preparing to list <span>Pre-IPO research</span></li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PRICING -->
-<section class="soft" id="pricing">
+<section class="band dark">
   <div class="wrap">
-    <div class="center reveal">
-      <p class="kicker">Pricing</p>
-      <h2 class="big">Early companies pay less.<br>The first 20 pay nothing.</h2>
-      <p class="sub-lead">The price rises as spots fill. Lock in yours now.</p>
+    <div class="rv">
+      <p class="lbl">Process</p>
+      <h2 class="h">From first call to published research<br>in five weeks.</h2>
     </div>
-    <div class="tiers">
-      <div class="tier hot reveal">
-        <span class="ribbon">Founding 20</span>
-        <div class="who">Companies 1–20</div>
-        <div class="price">Free</div>
-        <div class="per">first year of coverage</div>
-        <ul><li>Full research report</li><li>Quarterly updates</li><li>Newsletter feature</li><li>Videos &amp; articles</li></ul>
-        <a class="btn btn-white" data-book href="#">Claim a free spot</a>
-      </div>
-      <div class="tier reveal">
-        <div class="who">Companies 21–50</div>
-        <div class="price">$4,900</div>
-        <div class="per">per year</div>
-        <ul><li>Everything in Founding</li><li>Price locked for 2 years</li></ul>
-        <a class="btn btn-navy" data-book href="#">Reserve a spot</a>
-      </div>
-      <div class="tier reveal">
-        <div class="who">Companies 51–100</div>
-        <div class="price">$8,900</div>
-        <div class="per">per year</div>
-        <ul><li>Everything in Founding</li><li>Price locked for 1 year</li></ul>
-        <a class="btn btn-navy" data-book href="#">Join the waitlist</a>
-      </div>
-      <div class="tier reveal">
-        <div class="who">After 100</div>
-        <div class="price">$14,900</div>
-        <div class="per">per year</div>
-        <ul><li>Everything in Founding</li><li>Standard pricing</li></ul>
-        <a class="btn btn-navy" data-book href="#">Join the waitlist</a>
-      </div>
-    </div>
-    <p class="center" style="margin-top:34px;color:var(--muted)">Private company raising or selling? One-off reports from <b style="color:var(--ink)">$2,500</b>.</p>
-  </div>
-</section>
-
-<!-- RESEARCH TEASER (just a door, not the library) -->
-<section class="center">
-  <div class="wrap reveal">
-    <p class="kicker">Our work</p>
-    <h2 class="big">See the research<br>for yourself.</h2>
-    <p class="sub-lead">Browse every report, filtered by sector, market and date.</p>
-    <a class="btn btn-navy" href="research.html" style="margin-top:36px">Open the research library →</a>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="soft">
-  <div class="wrap">
-    <div class="center reveal"><p class="kicker">Questions</p><h2 class="big">Quick answers.</h2></div>
-    <div class="faq reveal">
-      <details><summary>Who pays for the research?</summary><p>The company does. That's how investors get free, high-quality research on companies nobody else covers. Every report says so clearly.</p></details>
-      <details><summary>Will you say only good things?</summary><p>No. We explain the business honestly, risks included. That honesty is exactly why investors trust it.</p></details>
-      <details><summary>Do you give buy or sell ratings?</summary><p>No. We explain the company and its numbers. Investors make up their own minds.</p></details>
-      <details><summary>Which markets do you cover?</summary><p>Small listed companies worldwide, plus private companies that are raising money or being sold.</p></details>
-      <details><summary>How do investors find the reports?</summary><p>Our public library, our monthly investor newsletter, and short videos and articles on social media.</p></details>
+    <div class="timeline rv">
+      <div><small>Week 1</small><h3>Onboarding</h3><p>Management meeting, data request and agreement on scope.</p></div>
+      <div><small>Weeks 2–4</small><h3>Research</h3><p>Analysis, financial model and drafting. Management checks facts.</p></div>
+      <div><small>Week 5</small><h3>Publication</h3><p>Released openly and distributed to our investor readership.</p></div>
+      <div><small>Ongoing</small><h3>Updates</h3><p>Notes on every result and event. Interviews and explainers.</p></div>
     </div>
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section class="final">
-  <div class="wrap reveal">
-    <h2>20 free spots.<br>Then the price goes up.</h2>
-    <p>Book a 30-minute call. We'll tell you straight if we're a fit.</p>
-    <a class="btn btn-white" data-book href="#">Claim a free spot →</a>
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="rv">
+      <p class="lbl">Pricing</p>
+      <h2 class="h">Fixed annual fees,<br>set by the size of your company.</h2>
+      <p class="intro">Every programme includes the initiation report, all updates, distribution, and video and article content.</p>
+    </div>
+    <table class="price rv">
+      <thead><tr><th>Company size</th><th>Annual fee</th><th>Includes</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="size">Micro cap<small>Market cap under $50m</small></td><td class="fee">$9,500<small> / year</small></td><td class="inc">Initiation, results updates, newsletter feature, one management interview</td><td class="act"><a class="btn btn-l btn-sm" href="#contact">Enquire</a></td></tr>
+        <tr><td class="size">Small cap<small>$50m – $250m</small></td><td class="fee">$15,000<small> / year</small></td><td class="inc">Everything in Micro, plus flash notes and quarterly video explainers</td><td class="act"><a class="btn btn-l btn-sm" href="#contact">Enquire</a></td></tr>
+        <tr><td class="size">Mid cap<small>$250m – $1bn</small></td><td class="fee">$24,000<small> / year</small></td><td class="inc">Everything in Small, plus capital markets day coverage and sector reports</td><td class="act"><a class="btn btn-l btn-sm" href="#contact">Enquire</a></td></tr>
+        <tr><td class="size">Large cap<small>Over $1bn</small></td><td class="fee">From $36,000<small> / year</small></td><td class="inc">A programme built around your investor relations calendar</td><td class="act"><a class="btn btn-n btn-sm" href="#contact">Speak with us</a></td></tr>
+        <tr><td class="size">Private companies<small>Priced on revenue</small></td><td class="fee">From $12,000</td><td class="inc">Fundraising report, sell-side profile or pre-IPO research, with updates</td><td class="act"><a class="btn btn-l btn-sm" href="#contact">Enquire</a></td></tr>
+      </tbody>
+    </table>
+    <div class="price-note rv"><span>Fees are agreed in advance and never depend on what the research says.</span><span>All prices exclude VAT where applicable.</span></div>
   </div>
 </section>
 
-<footer>
+<section class="band soft" id="standards">
   <div class="wrap">
-    <span>© <span data-year></span> <span data-brand>Your Brand Research</span> · <a data-email href="#">hello@yourdomain.com</a></span>
-    <span class="fine">Company-sponsored research, for information only. Not investment advice. <a href="disclosures.html">Disclosures</a></span>
+    <div class="rv">
+      <p class="lbl">Standards</p>
+      <h2 class="h">Independent by design.</h2>
+      <p class="intro">Investors only read research they trust. These rules protect that trust, and the value of your coverage.</p>
+    </div>
+    <div class="std rv">
+      <div><h3>Fixed fees</h3><p>Our fee is set before we start and is paid whatever the research concludes.</p></div>
+      <div><h3>Analyst control</h3><p>Companies check facts. Analysts alone decide what the research says.</p></div>
+      <div><h3>No dealing</h3><p>Our team never trades in the shares of any company we cover.</p></div>
+    </div>
   </div>
-</footer>
+</section>
 
+<section class="band" id="about">
+  <div class="wrap rv">
+    <p class="lbl">About</p>
+    <p class="mission">Every company deserves to be understood by investors. We write clear, independent research on the listed and private companies that big analysts ignore, so good businesses get the attention and capital they've earned.</p>
+    <a class="btn btn-n" href="research.html" style="margin-top:44px">Explore our research</a>
+  </div>
+</section>
+
+<section class="band dark" id="contact">
+  <div class="wrap contact">
+    <div class="rv">
+      <p class="lbl">Request coverage</p>
+      <h2 class="h">Tell us about your company.</h2>
+      <p class="intro">We reply within one business day with availability and a proposal.</p>
+      <div class="direct" id="direct"></div>
+    </div>
+    <form class="form rv" id="req" novalidate>
+      <div class="row">
+        <label>Full name<input name="name" required autocomplete="name"></label>
+        <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="row">
+        <label>Company<input name="company" required autocomplete="organization"></label>
+        <label>Role<input name="role" autocomplete="organization-title"></label>
+      </div>
+      <div class="row">
+        <label>Listed or private<select name="type"><option>Listed</option><option>Private</option></select></label>
+        <label>Company size<select name="size"><option>Under $50m</option><option>$50m – $250m</option><option>$250m – $1bn</option><option>Over $1bn</option></select></label>
+      </div>
+      <label>Market or exchange<input name="market" placeholder="e.g. AIM, Nasdaq, private"></label>
+      <label>Anything else we should know<textarea name="msg" rows="3"></textarea></label>
+      <button class="btn btn-n" type="submit">Send request</button>
+      <div class="ok" id="ok"></div>
+    </form>
+  </div>
+</section>
+
+<footer id="foot"></footer>
 <script src="assets/site.js"></script>
+<script>
+{
+  document.getElementById("stats").innerHTML = SITE.stats.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+  document.getElementById("direct").innerHTML = `<div><b>Email</b><br>${SITE.email}</div><div><b>Phone</b><br>${SITE.phone}</div><div><b>Offices</b><br>${SITE.city}</div>`;
+  const f = document.getElementById("req");
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (!d.name || !d.email || !d.company) { f.reportValidity(); return; }
+    const body = Object.entries(d).map(([k, v]) => k + ": " + v).join("\n");
+    const ok = document.getElementById("ok");
+    ok.style.display = "block";
+    ok.textContent = "Your email app should open with the request ready to send. If it doesn't, write to " + SITE.email + ".";
+    location.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Coverage request: " + d.company) + "&body=" + encodeURIComponent(body);
+  });
+}
+</script>
 </body>
 </html>

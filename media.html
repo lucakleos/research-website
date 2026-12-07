@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Videos &amp; articles — {brand}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="research">
+<nav class="top" id="top"></nav>
+<div class="subnav"><div class="wrap">
+  <a href="research.html">Reports</a><a href="companies.html">Companies</a><a href="media.html" class="on">Videos &amp; articles</a>
+  <span class="sp"></span><a class="subs" href="index.html#contact">Subscribe to the newsletter</a>
+</div></div>
+
+<header class="rhead"><div class="wrap">
+  <h1>Videos &amp; articles</h1>
+  <p>Management interviews, three-minute company explainers, and our analysts' writing on the companies the market overlooks.</p>
+  <div class="mini" id="mini"></div>
+</div></header>
+
+<main class="wrap" style="padding-top:36px;padding-bottom:100px">
+  <div class="toolbar">
+    <div class="views" role="group" aria-label="Show"><button data-t="videos" class="on">Videos</button><button data-t="articles">Articles</button></div>
+    <label class="search"><input id="q" type="search" placeholder="Search videos and articles" aria-label="Search"></label>
+    <select id="kind" aria-label="Video type"><option value="all">All videos</option><option>Interview</option><option>Explainer</option></select>
+    <select id="sector" aria-label="Sector"><option value="all">All sectors</option></select>
+    <select id="region" aria-label="Region"><option value="all">All regions</option></select>
+  </div>
+  <p class="rcount" id="count"></p>
+  <div id="out"></div>
+  <div class="pager"><button id="more" class="btn btn-l" style="height:auto">Show more</button></div>
+  <p class="sample">All videos and articles shown are illustrative samples.</p>
+</main>
+
+<div class="modal" id="modal"><div class="box"><button class="x" id="x" aria-label="Close">×</button><div class="screen" id="screen"></div><div class="cap" id="cap"></div></div></div>
+<footer id="foot"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/data.js"></script>
+<script>
+{
+  const st = { tab: "videos", q: "", kind: "all", sector: "all", region: "all", n: 12 };
+  Object.keys(SECTORS).forEach(s => document.getElementById("sector").add(new Option(s, s)));
+  REGIONS.forEach(s => document.getElementById("region").add(new Option(s, s)));
+  document.getElementById("mini").innerHTML = [[VIDEOS.length, "Videos"], [VIDEOS.filter(v => v.kind === "Interview").length, "Management interviews"], [ARTICLES.length, "Articles"]].map(m => `<div><b>${m[0]}</b>${m[1]}</div>`).join("");
+  const art = (a, i) => `<svg viewBox="0 0 180 135" preserveAspectRatio="none" aria-hidden="true">${[0, 1, 2, 3, 4].map(k => { const h = 20 + ((i * 37 + k * 53) % 90); return `<rect x="${16 + k * 32}" y="${125 - h}" width="20" height="${h}" fill="${k === (i % 5) ? "#2f6fde" : "#163463"}" opacity="${k === (i % 5) ? 1 : .75}"/>`; }).join("")}</svg>`;
+  function render() {
+    const f = x => (st.sector === "all" || x.sector === st.sector) && (st.region === "all" || x.region === st.region) && (!st.q || (x.title + " " + (x.name || "") + " " + x.sector).toLowerCase().includes(st.q));
+    document.getElementById("kind").style.display = st.tab === "videos" ? "" : "none";
+    let list = st.tab === "videos" ? VIDEOS.filter(v => f(v) && (st.kind === "all" || v.kind === st.kind)) : ARTICLES.filter(f);
+    document.getElementById("count").textContent = list.length + (st.tab === "videos" ? " videos" : " articles");
+    const show = list.slice(0, st.n);
+    document.getElementById("out").innerHTML = !list.length ? `<div class="empty">Nothing matches these filters.</div>` :
+      st.tab === "videos" ? `<div class="vgrid">${show.map((v, i) => `<div class="vc" data-v="${v.id}" tabindex="0"><div class="thumb">${spark(i * 41 + v.id.length * 7 + v.date.charCodeAt(9))}<span class="play"></span><span class="who">${esc(v.name)}</span><span class="dur">${v.dur}</span></div><h3>${esc(v.title)}</h3><p>${v.kind} · ${v.sector} · ${fmtDate(v.date)}</p></div>`).join("")}</div>`
+      : show.map((a, i) => `<div class="art"><div><p class="lbl" style="margin:0 0 6px;font-size:13px">${a.sector} · ${a.region}</p><h3><a href="#" data-a="${a.id}">${esc(a.title)}</a></h3><p>${esc(a.dek)}</p><p class="m">${fmtDate(a.date)} · ${a.mins} min read</p></div><div class="im">${art(a, i)}</div></div>`).join("");
+    document.getElementById("more").style.display = list.length > st.n ? "" : "none";
+  }
+  const reset = () => { st.n = 12; render(); };
+  document.querySelectorAll(".views button").forEach(b => b.onclick = () => { document.querySelectorAll(".views button").forEach(x => x.classList.toggle("on", x === b)); st.tab = b.dataset.t; reset(); });
+  document.getElementById("q").oninput = e => { st.q = e.target.value.trim().toLowerCase(); reset(); };
+  ["kind", "sector", "region"].forEach(k => document.getElementById(k).onchange = e => { st[k] = e.target.value; reset(); });
+  document.getElementById("more").onclick = () => { st.n += 12; render(); };
+  const modal = document.getElementById("modal");
+  document.getElementById("out").addEventListener("click", e => {
+    const a = e.target.closest("[data-a]"); if (a) { e.preventDefault(); toast("Sample article: the full text appears here once published."); return; }
+    const v = VIDEOS.find(x => x.id === e.target.closest(".vc")?.dataset.v); if (!v) return;
+    document.getElementById("screen").textContent = "Sample video. Your uploaded video will play here.";
+    document.getElementById("cap").innerHTML = `<h3>${esc(v.title)}</h3><p>${v.kind} · ${v.dur} · ${fmtDate(v.date)} · <a href="company.html?id=${v.company}" style="color:var(--signal)">Company research</a></p>`;
+    modal.classList.add("open");
+  });
+  document.getElementById("x").onclick = () => modal.classList.remove("open");
+  modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("open"); });
+  render();
+}
+</script>
+</body>
+</html>

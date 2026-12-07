@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company — {brand}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="research">
+<nav class="top" id="top"></nav>
+<div class="subnav"><div class="wrap">
+  <a href="research.html">Reports</a><a href="companies.html" class="on">Companies</a><a href="media.html">Videos &amp; articles</a>
+  <span class="sp"></span><a class="subs" href="index.html#contact">Subscribe to the newsletter</a>
+</div></div>
+<main class="wrap" id="main"></main>
+<div class="modal" id="modal"><div class="box"><button class="x" id="x" aria-label="Close">×</button><div class="screen" id="screen"></div><div class="cap" id="cap"></div></div></div>
+<footer id="foot"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/data.js"></script>
+<script>
+{
+  const c = COMPANIES.find(x => x.id === qs("id")) || COMPANIES[0];
+  const fin = financials(c);
+  document.title = c.name + " — " + SITE.brand + " " + SITE.tagline;
+  const reps = REPORTS.filter(r => r.company === c.id);
+  const vids = VIDEOS.filter(v => v.company === c.id);
+  document.getElementById("main").innerHTML = `
+  <p class="crumbs"><a href="companies.html">Companies</a> / ${esc(c.name)}</p>
+  <div class="rp">
+    <div>
+      <div class="meta"><span class="tag ${c.type === "Private" ? "pri" : ""}">${c.type === "Private" ? "Private · " + c.status : "Listed"}</span><span>${c.sector}</span><span>·</span><span>${esc(c.market === "Private" ? c.region : c.market)}</span></div>
+      <h1>${esc(c.name)}</h1>
+      <p class="lead">${esc(c.desc)}</p>
+      <h2>Revenue, US$ millions</h2>
+      <div class="fig"><svg id="chart" role="img" aria-label="Revenue by year"></svg></div>
+      ${vids.length ? `<h2>Videos</h2><div class="vgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${vids.map(v => `<div class="vc" data-v="${v.id}"><div class="thumb">${spark(v.id.length * 31 + v.date.charCodeAt(8))}<span class="play"></span><span class="who">${esc(v.kind)}</span><span class="dur">${v.dur}</span></div><h3>${esc(v.title)}</h3><p>${fmtDate(v.date)}</p></div>`).join("")}</div>` : ""}
+      <h2>Research history <span style="font-family:var(--sans);font-size:16px;color:var(--muted)">${reps.length} reports</span></h2>
+      <table class="list"><tbody>${reps.map(r => `<tr><td class="d">${fmtDate(r.date)}</td><td class="t"><a href="report.html?id=${r.id}">${esc(r.title)}</a><small>${r.pages} pages</small></td><td><span class="tag ${r.type === "Initiation" ? "ini" : ""}">${r.type}</span></td></tr>`).join("")}</tbody></table>
+      <p class="sample">Illustrative sample company.</p>
+    </div>
+    <aside class="aside">
+      <div class="box">
+        <h5>Company facts</h5>
+        <table>
+          <tr><td>Sector</td><td>${c.sector}</td></tr>
+          <tr><td>Region</td><td>${c.region}</td></tr>
+          <tr><td>${c.type === "Listed" ? "Market" : "Status"}</td><td>${esc(c.type === "Listed" ? c.market : c.status)}</td></tr>
+          <tr><td>${c.type === "Listed" ? "Market cap" : "Revenue"}</td><td>$${c.size.toLocaleString("en-GB")}m</td></tr>
+          <tr><td>Revenue FY26e</td><td>$${fin[3].rev.toFixed(0)}m</td></tr>
+          <tr><td>EBITDA margin FY26e</td><td>${(fin[3].margin * 100).toFixed(1)}%</td></tr>
+          <tr><td>Covered since</td><td>${fmtDate(c.since)}</td></tr>
+        </table>
+      </div>
+      <div class="box"><h5>Latest report</h5><div class="rel"><a href="report.html?id=${reps[0].id}"><b>${esc(reps[0].title)}</b><span>${reps[0].type} · ${fmtDate(reps[0].date)}</span></a></div>
+        <a class="btn btn-n" style="margin-top:14px" href="report.html?id=${reps[0].id}">Read the latest report</a></div>
+    </aside>
+  </div>`;
+  barChart(document.getElementById("chart"), fin);
+  const modal = document.getElementById("modal");
+  document.getElementById("main").addEventListener("click", e => {
+    const v = VIDEOS.find(x => x.id === e.target.closest(".vc")?.dataset.v); if (!v) return;
+    document.getElementById("screen").textContent = "Sample video. Your uploaded video will play here.";
+    document.getElementById("cap").innerHTML = `<h3>${esc(v.title)}</h3><p>${v.kind} · ${v.dur} · ${fmtDate(v.date)}</p>`;
+    modal.classList.add("open");
+  });
+  document.getElementById("x").onclick = () => modal.classList.remove("open");
+  modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("open"); });
+}
+</script>
+</body>
+</html>

@@ -3,158 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Research library — {brand}</title>
-<meta name="description" content="Independent research on listed and private small companies. Filter by sector, market and date.">
+<title>Research — {brand}</title>
+<meta name="description" content="All research reports, filterable by sector, region, market, listed or private, report type and date.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-page="research">
+<nav class="top" id="top"></nav>
+<div class="subnav"><div class="wrap">
+  <a href="research.html" class="on">Reports</a><a href="companies.html">Companies</a><a href="media.html">Videos &amp; articles</a>
+  <span class="sp"></span><a class="subs" href="index.html#contact">Subscribe to the newsletter</a>
+</div></div>
 
-<nav class="nav">
-  <div class="wrap">
-    <a href="index.html" class="logo"><span class="logo-mark" data-initials>YB</span><span data-brand>Your Brand Research</span></a>
-    <ul class="tabs">
-      <li><a href="index.html#companies">For Companies</a></li>
-      <li><a href="index.html#advisers">For Advisers</a></li>
-      <li><a href="index.html#how">How It Works</a></li>
-      <li><a href="index.html#pricing">Pricing</a></li>
-      <li><a href="research.html" class="active">Research</a></li>
-    </ul>
-    <a class="nav-cta" data-book href="#">Claim a free spot</a>
-    <button class="burger" aria-label="Menu">☰</button>
-  </div>
-</nav>
+<header class="rhead"><div class="wrap">
+  <h1>Research library</h1>
+  <p>Every report we have published, on listed and private companies across 26 markets.</p>
+  <div class="mini" id="mini"></div>
+</div></header>
 
-<header class="lib-hero">
-  <div class="wrap">
-    <span class="eyebrow">Research library</span>
-    <h1>All our research.<br>One place.</h1>
-    <p>Reports on listed and private companies that big analysts ignore. Filter by sector, market, type and date.</p>
-  </div>
-</header>
-
-<div class="filters">
-  <div class="wrap">
-    <input id="q" type="search" placeholder="Search companies or topics…">
-    <div class="seg" id="type">
-      <button data-v="all" class="on">All</button>
-      <button data-v="Listed">Listed</button>
-      <button data-v="Private">Private</button>
+<main class="wrap lib">
+  <aside class="side" id="side"></aside>
+  <div>
+    <div class="toolbar">
+      <button class="btn btn-l btn-sm filters-btn" id="fbtn">Filters</button>
+      <label class="search"><input id="q" type="search" placeholder="Search company, title or sector" aria-label="Search reports"></label>
+      <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Company A–Z</option></select>
+      <div class="views" role="group" aria-label="View"><button data-v="list" class="on">List</button><button data-v="cards">Cards</button></div>
     </div>
-    <select id="sector"><option value="all">All sectors</option></select>
-    <select id="market"><option value="all">All markets</option></select>
-    <select id="date">
-      <option value="all">Any date</option>
-      <option value="30">Last 30 days</option>
-      <option value="90">Last 3 months</option>
-      <option value="365">Last 12 months</option>
-    </select>
-    <select id="sort">
-      <option value="new">Newest first</option>
-      <option value="old">Oldest first</option>
-      <option value="az">A–Z</option>
-    </select>
-    <button class="reset" id="reset">Reset</button>
+    <div class="chips" id="chips"></div>
+    <p class="rcount" id="count"></p>
+    <div id="out"></div>
+    <div class="pager" id="pager"></div>
+    <p class="sample">All companies and reports shown are illustrative samples.</p>
   </div>
-</div>
-
-<main class="wrap">
-  <p class="count" id="count"></p>
-  <div class="reports" id="grid"></div>
 </main>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="box" style="position:relative">
-    <button class="close" id="close" aria-label="Close">×</button>
-    <div id="mbody"></div>
-  </div>
-</div>
-
-<footer>
-  <div class="wrap">
-    <span>© <span data-year></span> <span data-brand>Your Brand Research</span> · <a data-email href="#">hello@yourdomain.com</a></span>
-    <span class="fine">Company-sponsored research, for information only. Not investment advice. <a href="disclosures.html">Disclosures</a></span>
-  </div>
-</footer>
-
+<footer id="foot"></footer>
 <script src="assets/site.js"></script>
-<script src="assets/reports.js"></script>
+<script src="assets/data.js"></script>
 <script>
-const $ = s => document.querySelector(s);
-const state = { q:"", type:"all", sector:"all", market:"all", date:"all", sort:"new" };
-const uniq = k => [...new Set(REPORTS.map(r => r[k]))].sort();
-uniq("sector").forEach(v => $("#sector").add(new Option(v, v)));
-uniq("market").forEach(v => $("#market").add(new Option(v, v)));
+{
+  const PER = 25;
+  const groups = [
+    ["ctype", "Listed or private", ["Listed", "Private"]],
+    ["type", "Report type", [...new Set(REPORTS.map(r => r.type))].sort()],
+    ["sector", "Sector", Object.keys(SECTORS)],
+    ["region", "Region", REGIONS]
+  ];
+  const st = { q: "", sort: "new", view: "list", page: 1, market: "all", days: "all", company: qs("company") || "" };
+  groups.forEach(g => st[g[0]] = new Set());
+  if (qs("sector")) st.sector.add(qs("sector"));
 
-const COLORS = { "Technology":"#1b3a7a","Healthcare":"#1d5c74","Industrials":"#2b3550","Consumer":"#5a3b6e","Energy":"#6b4a1f","Financials":"#173f5f","Materials":"#3f4d36","Real estate":"#4a3b32" };
-const fmt = d => new Date(d).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" });
-const cover = (r, big) => `
-  <div class="cover" style="background:linear-gradient(140deg, ${COLORS[r.sector]||"#1b3a7a"}, #0b1f45)">
-    <div class="row"><span class="pill">${r.kind}</span><span class="pill ph">Placeholder</span></div>
-    <h3 style="${big ? "font-size:26px" : ""}">${r.company}</h3>
-  </div>`;
+  const mini = document.getElementById("mini");
+  mini.innerHTML = [[REPORTS.length.toLocaleString("en-GB"), "Reports"], [COMPANIES.length, "Companies"], [MARKETS.length, "Markets"], [fmtDate(REPORTS[0].date), "Latest publication"]]
+    .map(m => `<div><b>${m[0]}</b>${m[1]}</div>`).join("");
 
-function render(){
-  const now = new Date();
-  let list = REPORTS.filter(r =>
-    (state.type === "all" || r.type === state.type) &&
-    (state.sector === "all" || r.sector === state.sector) &&
-    (state.market === "all" || r.market === state.market) &&
-    (state.date === "all" || (now - new Date(r.date)) / 864e5 <= +state.date) &&
-    (!state.q || (r.company + " " + r.title + " " + r.summary + " " + r.sector + " " + r.market).toLowerCase().includes(state.q))
-  );
-  list.sort((a, b) => state.sort === "az" ? a.company.localeCompare(b.company)
-    : state.sort === "old" ? new Date(a.date) - new Date(b.date) : new Date(b.date) - new Date(a.date));
-  $("#count").textContent = `${list.length} report${list.length === 1 ? "" : "s"}`;
-  $("#grid").innerHTML = list.length ? list.map(r => `
-    <article class="rep" data-id="${r.id}" tabindex="0">
-      ${cover(r)}
-      <div class="body">
-        <div class="meta"><span>${r.type}</span><span>${r.sector}</span><span>${r.market}</span></div>
-        <p><b>${r.title}</b></p>
-        <p style="color:var(--muted);font-size:14px">${r.summary}</p>
-        <span class="date">${fmt(r.date)} · ${r.pages} pages</span>
-      </div>
-    </article>`).join("") : `<div class="empty">No reports match those filters. <button class="reset" onclick="resetAll()">Reset filters</button></div>`;
-}
-
-function open(id){
-  const r = REPORTS.find(x => x.id === id);
-  $("#mbody").innerHTML = `${cover(r, true)}
-    <div class="inner">
-      <div class="rep"><div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">
-        <span style="font-size:12px;background:var(--soft);padding:4px 10px;border-radius:999px">${r.type}</span>
-        <span style="font-size:12px;background:var(--soft);padding:4px 10px;border-radius:999px">${r.sector}</span>
-        <span style="font-size:12px;background:var(--soft);padding:4px 10px;border-radius:999px">${r.market}</span>
-        <span style="font-size:12px;background:var(--soft);padding:4px 10px;border-radius:999px">${fmt(r.date)}</span></div></div>
-      <h3 style="font-size:24px;letter-spacing:-.01em;margin-top:16px">${r.title}</h3>
-      <p style="color:var(--muted);margin-top:8px">${r.summary}</p>
-      <h4>Key points</h4>
-      <ul>${r.points.map(p => `<li>${p}</li>`).join("")}</ul>
-      <div class="notice">This is a placeholder report to show how the library works. The company is fictional and the full report is not available.</div>
-      <a class="btn btn-navy" style="margin-top:20px;opacity:.5;pointer-events:none">Download PDF</a>
-    </div>`;
-  $("#modal").classList.add("open");
-}
-$("#grid").addEventListener("click", e => { const c = e.target.closest(".rep"); if (c) open(c.dataset.id); });
-$("#grid").addEventListener("keydown", e => { const c = e.target.closest(".rep"); if (c && e.key === "Enter") open(c.dataset.id); });
-$("#close").onclick = () => $("#modal").classList.remove("open");
-$("#modal").onclick = e => { if (e.target.id === "modal") $("#modal").classList.remove("open"); };
-document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.remove("open"); });
-
-$("#q").oninput = e => { state.q = e.target.value.trim().toLowerCase(); render(); };
-["sector","market","date","sort"].forEach(k => $("#" + k).onchange = e => { state[k] = e.target.value; render(); });
-document.querySelectorAll("#type button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("#type button").forEach(x => x.classList.remove("on"));
-  b.classList.add("on"); state.type = b.dataset.v; render();
-});
-function resetAll(){
-  Object.assign(state, { q:"", type:"all", sector:"all", market:"all", date:"all", sort:"new" });
-  $("#q").value = ""; ["sector","market","date"].forEach(k => $("#" + k).value = "all"); $("#sort").value = "new";
-  document.querySelectorAll("#type button").forEach(x => x.classList.toggle("on", x.dataset.v === "all"));
+  function match(r, skip) {
+    if (st.company && r.company !== st.company) return false;
+    for (const g of groups) if (g[0] !== skip && st[g[0]].size && !st[g[0]].has(r[g[0]])) return false;
+    if (st.market !== "all" && r.market !== st.market) return false;
+    if (st.days !== "all" && (new Date(TODAY) - new Date(r.date)) / 864e5 > +st.days) return false;
+    if (st.q && !(r.name + " " + r.title + " " + r.sector + " " + r.market + " " + r.type).toLowerCase().includes(st.q)) return false;
+    return true;
+  }
+  function side() {
+    document.getElementById("side").innerHTML = groups.map(g => {
+      const base = REPORTS.filter(r => match(r, g[0]));
+      return `<div class="fgroup"><h6>${g[1]}${st[g[0]].size ? `<button data-clear="${g[0]}">Clear</button>` : ""}</h6>` +
+        g[2].map(v => `<label class="chk"><input type="checkbox" data-g="${g[0]}" value="${esc(v)}" ${st[g[0]].has(v) ? "checked" : ""}>${esc(v)}<em>${base.filter(r => r[g[0]] === v).length}</em></label>`).join("") + "</div>";
+    }).join("") +
+    `<div class="fgroup"><h6>Market</h6><select id="market"><option value="all">All markets</option><option value="Private">Private companies</option>${MARKETS.map(m => `<option ${st.market === m[0] ? "selected" : ""}>${esc(m[0])}</option>`).join("")}</select></div>
+     <div class="fgroup"><h6>Date published</h6><select id="days">${[["all", "Any time"], ["7", "Past week"], ["30", "Past month"], ["90", "Past 3 months"], ["365", "Past year"], ["730", "Past 2 years"]].map(o => `<option value="${o[0]}" ${st.days === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></div>`;
+    const m = document.getElementById("market"); m.value = st.market;
+  }
+  function chips() {
+    const c = [];
+    if (st.company) c.push(["company", "", COMPANIES.find(x => x.id === st.company)?.name || st.company]);
+    groups.forEach(g => st[g[0]].forEach(v => c.push([g[0], v, v])));
+    if (st.market !== "all") c.push(["market", "", st.market]);
+    if (st.days !== "all") c.push(["days", "", document.querySelector("#days option:checked")?.textContent || ""]);
+    document.getElementById("chips").innerHTML = c.map(x => `<button class="chip" data-k="${x[0]}" data-v="${esc(x[1])}">${esc(x[2])}</button>`).join("") +
+      (c.length > 1 ? `<button class="chip" data-k="all" style="border-color:transparent;background:none">Clear all</button>` : "");
+  }
+  const tagCls = t => t === "Initiation" ? "tag ini" : "tag";
+  function render() {
+    let list = REPORTS.filter(r => match(r));
+    if (st.sort === "old") list = list.slice().reverse();
+    if (st.sort === "az") list = list.slice().sort((a, b) => a.name.localeCompare(b.name) || b.date.localeCompare(a.date));
+    const pages = Math.max(1, Math.ceil(list.length / PER));
+    st.page = Math.min(st.page, pages);
+    const slice = list.slice((st.page - 1) * PER, st.page * PER);
+    document.getElementById("count").textContent = `${list.length.toLocaleString("en-GB")} reports · page ${st.page} of ${pages}`;
+    const out = document.getElementById("out");
+    if (!list.length) out.innerHTML = `<div class="empty">No reports match these filters.</div>`;
+    else if (st.view === "list") out.innerHTML = `<table class="list"><thead><tr><th>Date</th><th>Report</th><th>Type</th><th>Sector</th><th>Market</th></tr></thead><tbody>` +
+      slice.map(r => `<tr><td class="d">${fmtDate(r.date)}</td><td class="t"><a href="report.html?id=${r.id}">${esc(r.name)}: ${esc(r.title)}</a><small>${r.pages} pages · ${r.ctype}</small></td><td><span class="${tagCls(r.type)}">${r.type}</span></td><td class="hide-s">${r.sector}</td><td class="hide-s">${esc(r.market)}</td></tr>`).join("") + "</tbody></table>";
+    else out.innerHTML = `<div class="cards">` + slice.map((r, i) => `<a class="rc" href="report.html?id=${r.id}"><div class="cv">${spark(r.id.length * 97 + i * 13 + r.date.charCodeAt(9))}<small>${r.type} · ${r.sector}</small><h3>${esc(r.name)}</h3></div><div class="bd"><p><b>${esc(r.title)}</b></p><p style="color:var(--muted)">${esc(r.market)}</p><div class="m"><span>${fmtDate(r.date)}</span><span>${r.pages} pages</span></div></div></a>`).join("") + "</div>";
+    const pg = document.getElementById("pager");
+    const nums = [...new Set([1, st.page - 2, st.page - 1, st.page, st.page + 1, st.page + 2, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
+    pg.innerHTML = pages < 2 ? "" : `<button data-p="${st.page - 1}" ${st.page === 1 ? "disabled" : ""}>‹</button>` +
+      nums.map((n, i) => (i && n - nums[i - 1] > 1 ? `<button disabled>…</button>` : "") + `<button data-p="${n}" class="${n === st.page ? "on" : ""}">${n}</button>`).join("") +
+      `<button data-p="${st.page + 1}" ${st.page === pages ? "disabled" : ""}>›</button>`;
+    side(); chips();
+  }
+  const go = () => { st.page = 1; render(); };
+  document.getElementById("side").addEventListener("change", e => {
+    const t = e.target;
+    if (t.dataset.g) { t.checked ? st[t.dataset.g].add(t.value) : st[t.dataset.g].delete(t.value); go(); }
+    if (t.id === "market") { st.market = t.value; go(); }
+    if (t.id === "days") { st.days = t.value; go(); }
+  });
+  document.getElementById("side").addEventListener("click", e => { const k = e.target.dataset.clear; if (k) { st[k].clear(); go(); } });
+  document.getElementById("chips").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const k = b.dataset.k;
+    if (k === "all") { groups.forEach(g => st[g[0]].clear()); st.market = st.days = "all"; st.company = ""; }
+    else if (k === "company") st.company = "";
+    else if (k === "market" || k === "days") st[k] = "all";
+    else st[k].delete(b.dataset.v);
+    go();
+  });
+  document.getElementById("pager").addEventListener("click", e => { const p = +e.target.dataset.p; if (p) { st.page = p; render(); window.scrollTo({ top: document.querySelector(".lib").offsetTop - 140 }); } });
+  let tq; document.getElementById("q").addEventListener("input", e => { clearTimeout(tq); tq = setTimeout(() => { st.q = e.target.value.trim().toLowerCase(); go(); }, 120); });
+  document.getElementById("sort").onchange = e => { st.sort = e.target.value; go(); };
+  document.querySelectorAll(".views button").forEach(b => b.onclick = () => { document.querySelectorAll(".views button").forEach(x => x.classList.toggle("on", x === b)); st.view = b.dataset.v; render(); });
+  document.getElementById("fbtn").onclick = () => document.getElementById("side").classList.toggle("open");
   render();
 }
-$("#reset").onclick = resetAll;
-render();
 </script>
 </body>
 </html>

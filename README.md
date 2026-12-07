@@ -1,11 +1,15 @@
-# Research business website
+# Research firm website
 
-Static site (plain HTML, CSS and JavaScript). No build step.
+Static site (HTML, CSS, JavaScript). No build step. Hosted with GitHub Pages.
 
-- `index.html` – sales home page
-- `research.html` – research library with filters
-- `disclosures.html` – short disclosures page
-- `assets/site.js` – **brand name, logo initials, email and booking link live here** (change once, updates everywhere)
-- `assets/reports.js` – report library data (all current entries are placeholders)
+| File | What it is |
+|---|---|
+| `index.html` | Home page (sales) |
+| `research.html` | Report library with filters |
+| `companies.html`, `company.html` | Coverage list and company pages |
+| `report.html` | Report page |
+| `media.html` | Videos and articles |
+| `assets/site.js` | **Brand name, email, phone, offices and home-page figures. Edit here.** |
+| `assets/data.js` | Companies, reports, videos, articles. Currently illustrative sample data. |
 
-The brand name "Your Brand Research" is a placeholder. Prices on the home page are starting points to adjust.
+The brand name, figures and all research content are placeholders.

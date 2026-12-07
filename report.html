@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report — {brand}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="research">
+<nav class="top" id="top"></nav>
+<div class="subnav"><div class="wrap">
+  <a href="research.html" class="on">Reports</a><a href="companies.html">Companies</a><a href="media.html">Videos &amp; articles</a>
+  <span class="sp"></span><a class="subs" href="index.html#contact">Subscribe to the newsletter</a>
+</div></div>
+<main class="wrap" id="main"></main>
+<footer id="foot"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/data.js"></script>
+<script>
+{
+  const r = REPORTS.find(x => x.id === qs("id")) || REPORTS[0];
+  const c = COMPANIES.find(x => x.id === r.company);
+  const fin = financials(c);
+  document.title = r.name + ": " + r.title + " — " + SITE.brand + " " + SITE.tagline;
+  const more = REPORTS.filter(x => x.company === c.id && x.id !== r.id).slice(0, 5);
+  const big = /Initiation|report|profile/.test(r.type);
+  const f = fin[3], f2 = fin[4];
+  const money = v => "$" + v.toFixed(v < 10 ? 1 : 0) + "m";
+  document.getElementById("main").innerHTML = `
+  <p class="crumbs"><a href="research.html">Research</a> / <a href="company.html?id=${c.id}">${esc(c.name)}</a> / ${r.type}</p>
+  <div class="rp">
+    <article>
+      <div class="meta"><span class="tag ${r.type === "Initiation" ? "ini" : ""}">${r.type}</span><span>${fmtDate(r.date)}</span><span>·</span><span>${c.sector}</span><span>·</span><span>${esc(c.market)}</span></div>
+      <h1>${esc(c.name)}: ${esc(r.title)}</h1>
+      <p class="lead">${esc(c.desc)} ${big ? `We expect revenue of ${money(f.rev)} in FY26, rising to ${money(f2.rev)} in FY27, with an EBITDA margin of ${(f2.margin * 100).toFixed(1)}%.` : `This note covers the latest ${r.type === "Flash note" ? "announcement" : "results"} and what they mean for our forecasts.`}</p>
+      <h2>Summary</h2>
+      <ul class="pts">
+        <li>Revenue grew ${(((fin[2].rev / fin[1].rev) - 1) * 100).toFixed(0)}% in FY25 to ${money(fin[2].rev)}, driven by new customers and higher volumes.</li>
+        <li>EBITDA margin moved to ${(fin[2].margin * 100).toFixed(1)}%, and we forecast ${(f.margin * 100).toFixed(1)}% for FY26 as fixed costs are spread over a larger base.</li>
+        <li>${c.type === "Listed" ? "The balance sheet supports the growth plan without new equity on our forecasts." : "The company is " + c.status.toLowerCase() + "; this report sets out the business for prospective investors."}</li>
+        <li>Key risks: customer concentration, execution on expansion, and ${c.sector === "Materials" || c.sector === "Energy" ? "commodity prices" : "competition"}.</li>
+      </ul>
+      <h2>Revenue, US$ millions</h2>
+      <div class="fig"><svg id="chart" role="img" aria-label="Revenue by year"></svg></div>
+      <h2>Financial summary</h2>
+      <div class="scroll" style="overflow-x:auto"><table class="fin">
+        <thead><tr><th>US$ m</th>${fin.map(x => `<th>${x.y}</th>`).join("")}</tr></thead>
+        <tbody>
+          <tr><td>Revenue</td>${fin.map(x => `<td class="${x.est ? "e" : ""}">${x.rev.toFixed(1)}</td>`).join("")}</tr>
+          <tr><td>EBITDA</td>${fin.map(x => `<td class="${x.est ? "e" : ""}">${x.ebitda.toFixed(1)}</td>`).join("")}</tr>
+          <tr><td>EBITDA margin</td>${fin.map(x => `<td class="${x.est ? "e" : ""}">${(x.margin * 100).toFixed(1)}%</td>`).join("")}</tr>
+          <tr><td>Net income</td>${fin.map(x => `<td class="${x.est ? "e" : ""}">${x.net.toFixed(1)}</td>`).join("")}</tr>
+        </tbody></table></div>
+      <p class="sample">Figures marked in blue are our estimates. This is an illustrative sample report; the company is fictional.</p>
+    </article>
+    <aside class="aside">
+      <div class="box">
+        <h5>Download</h5>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:12px">${r.pages}-page PDF</p>
+        <button class="btn btn-n" id="dl">Download report</button>
+      </div>
+      <div class="box">
+        <h5>Key data</h5>
+        <table>
+          <tr><td>Company</td><td>${esc(c.name)}</td></tr>
+          <tr><td>${c.type === "Listed" ? "Market" : "Status"}</td><td>${esc(c.type === "Listed" ? c.market : c.status)}</td></tr>
+          <tr><td>${c.type === "Listed" ? "Market cap" : "Revenue"}</td><td>$${c.size.toLocaleString("en-GB")}m</td></tr>
+          <tr><td>Sector</td><td>${c.sector}</td></tr>
+          <tr><td>Region</td><td>${c.region}</td></tr>
+          <tr><td>Covered since</td><td>${fmtDate(c.since)}</td></tr>
+        </table>
+      </div>
+      ${more.length ? `<div class="box"><h5>More on ${esc(c.name)}</h5><div class="rel">${more.map(m => `<a href="report.html?id=${m.id}"><b>${esc(m.title)}</b><span>${m.type} · ${fmtDate(m.date)}</span></a>`).join("")}</div><a class="btn btn-l btn-sm" style="width:100%;margin-top:14px" href="company.html?id=${c.id}">All research on this company</a></div>` : ""}
+    </aside>
+  </div>`;
+  barChart(document.getElementById("chart"), fin);
+  document.getElementById("dl").onclick = () => toast("Sample report: the PDF will be available when real reports are uploaded.");
+}
+</script>
+</body>
+</html>
